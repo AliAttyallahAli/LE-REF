@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME — Couleurs, polices et personnalisations Tailwind v4
+   Les variables --color-* génèrent automatiquement les classes
+   utilitaires (bg-primary, text-secondary, etc.)
+   ============================================================ */
+@theme {
+  --color-primary: #0F2C59;
+  --color-secondary: #C9A227;
+  --color-accent: #D7263D;
+  --color-light: #F5F7FA;
+  --color-dark: #0A1A33;
+
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-serif: "Merriweather", serif;
+}
+
+/* ============================================================
+   BASE — Styles globaux
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   COMPOSANTS PERSONNALISÉS
+   En v4, on utilise @utility pour créer des utilitaires
+   réutilisables avec @apply
+   ============================================================ */
+@utility container-x {
+  max-width: 80rem; /* = max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  @media (min-width: 640px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  transition: background-color 200ms, color 200ms;
+
+  &:hover {
+    background-color: var(--color-dark);
+  }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 200ms, color 200ms;
+
+  &:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+}
