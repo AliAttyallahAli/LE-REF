@@ -5,12 +5,23 @@ import ServiceCard from '../components/ServiceCard'
 import SocialLinks from '../components/SocialLinks'
 import { services, news, siteInfo } from '../data/content'
 
+// 👇 IMPORT DE L'IMAGE DE FOND
+import bgImage from '../assets/background-hero.jpg' 
+
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative bg-gradient-to-br from-primary via-dark to-primary text-white overflow-hidden">
+      {/* HERO AVEC IMAGE DE FOND */}
+      <section 
+        className="relative text-white overflow-hidden bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${bgImage})` }}
+      >
+        {/* Voile dégradé sombre pour garantir la lisibilité du texte */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-dark/90 to-primary/80" />
+        
+        {/* Petit effet de lumière (conservé de votre design original) */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_30%,white,transparent_40%),radial-gradient(circle_at_80%_70%,#C9A227,transparent_40%)]" />
+        
         <div className="container-x relative py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <span className="inline-block bg-secondary/20 text-secondary px-4 py-1 rounded-full text-sm font-semibold mb-5">
@@ -37,6 +48,7 @@ export default function Home() {
             </div>
           </div>
 
+          {/* CARTE "ÉDITION DU JOUR" */}
           <div className="hidden md:flex justify-center">
             <div className="relative w-80 h-96 bg-white/10 backdrop-blur rounded-3xl border border-white/20 p-8 shadow-2xl">
               <div className="w-16 h-16 rounded-2xl bg-secondary text-dark flex items-center justify-center font-extrabold text-2xl mb-6">
